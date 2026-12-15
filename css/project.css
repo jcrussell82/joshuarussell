@@ -347,3 +347,12 @@ html.h-on .work.no-intro .hscroll{margin-top:-96px}
 .brand-sec.alt .b-hero .zoom,.brand-sec.alt .b-media .zoom{background:#fff}
 /* DaySpear brand cards are meant to read as white tiles, so don't blend them into the frame */
 .b-media img[src*="dayspear/pattern"],.b-media img[src*="dayspear/type"]{mix-blend-mode:normal}
+
+/* lightbox: zoom tall images to full size */
+.lightbox.can-zoom img{cursor:zoom-in}
+.lightbox.zoomed{overflow-y:auto;display:block;text-align:center;padding:4vw 4vw 96px}
+.lightbox.zoomed img{max-height:none;max-width:100%;cursor:zoom-out;display:inline-block;vertical-align:top}
+.lb-zoom{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;background:#fff;color:var(--navy);font:600 14px var(--head);padding:11px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+.lb-zoom[hidden]{display:none}
+.lb-zoom:hover,.lb-zoom:focus-visible{background:var(--blue);color:#fff}
+.lightbox.zoomed .lb-close{position:fixed}
