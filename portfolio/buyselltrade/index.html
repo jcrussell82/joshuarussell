@@ -42,7 +42,18 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <li><a href="../../about/#testimonials">Testimonials</a></li>
       <li><a class="cta" href="../../contact/">Contact</a></li>
     </ul></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
+  <div class="m-menu" id="m-menu" hidden>
+    <a href="../../#work">Work</a><a href="../../about/">About</a><a href="../../about/#testimonials">Testimonials</a><a class="m-cta" href="../../contact/">Contact</a>
+  </div>
+  <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
+    function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}
+    b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
+    window.addEventListener('resize',function(){if(innerWidth>860)set(false);});})();</script>
 </header>
 <main id="main">
 <section class="banner" aria-labelledby="h-title">

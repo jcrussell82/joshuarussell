@@ -374,13 +374,40 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 @media (max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:780px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile-ov{padding:16px}.tile-ov p{font-size:13px;margin-bottom:12px}.tile-btn{padding:8px 12px;font-size:12.5px}}
 @media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:4/3}}
-@media (max-width:640px){.seg{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.seg::-webkit-scrollbar{display:none}.seg button{white-space:nowrap;padding:10px 14px;font-size:14px}}
+@media (max-width:640px){
+  .work-head{margin-left:calc(-1 * clamp(16px,2vw,28px));margin-right:calc(-1 * clamp(16px,2vw,28px))}
+  .seg{display:flex;max-width:none;width:100%;background:none;box-shadow:none;border:0;border-radius:0;padding:4px clamp(16px,2vw,28px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .seg.at-end{-webkit-mask-image:none;mask-image:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{white-space:nowrap;padding:11px 18px;font-size:15px;flex:none}
+  .seg:after{content:"";flex:none;width:12px}
+  .seg-pill{top:4px;bottom:4px}
+}
 @media (prefers-reduced-motion:reduce){.tiles.swap .tl{animation:none!important}.tile img{transition:none}}
 
 /* entrance: same motion as the old banner (fade + rise, staggered) */
 .work-head .seg{animation:copyIn .9s cubic-bezier(.2,.8,.2,1) .05s both}
 .tiles.intro .tile{animation:copyIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.18s + var(--i,0) * 80ms)}
 @media (prefers-reduced-motion:reduce){.work-head .seg,.tiles.intro .tile{animation:none}}
+/* mobile menu: Contact stays a button, the rest opens from a menu button */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin-left:-28px;border:0;border-radius:999px;background:transparent;cursor:pointer;pointer-events:auto;order:3}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .menu-btn.open span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .m-menu{position:absolute;top:calc(100% + 10px);left:16px;right:16px;pointer-events:auto;background:#fff;border-radius:24px;padding:12px;box-shadow:0 24px 60px -20px rgba(20,27,54,.45);display:grid;gap:2px;animation:mIn .28s cubic-bezier(.2,.8,.2,1)}
+  .m-menu[hidden]{display:none}
+  .m-menu a{font:600 20px var(--head);color:var(--ink);text-decoration:none;padding:14px 16px;border-radius:14px}
+  .m-menu a:hover,.m-menu a:focus-visible{background:var(--mist)}
+  .m-menu a[aria-current]{color:var(--blue)}
+  .m-menu .m-cta{display:none}
+}
+@keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+@media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{margin-left:-14px;width:44px}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -411,7 +438,18 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <li><a href="about/#testimonials">Testimonials</a></li>
       <li><a class="cta" href="contact/">Contact</a></li>
     </ul></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
+  <div class="m-menu" id="m-menu" hidden>
+    <a href="#work">Work</a><a href="about/">About</a><a href="about/#testimonials">Testimonials</a><a class="m-cta" href="contact/">Contact</a>
+  </div>
+  <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
+    function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}
+    b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
+    window.addEventListener('resize',function(){if(innerWidth>860)set(false);});})();</script>
 </header>
 
 <main id="top">
@@ -534,6 +572,8 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
 
   /* toggle + stacking */
   /* selected work: one grid, tabs filter and reorder the tiles */
+  var segEl=document.querySelector('.seg');
+  if(segEl){var endChk=function(){segEl.classList.toggle('at-end',segEl.scrollLeft+segEl.clientWidth>=segEl.scrollWidth-4);};segEl.addEventListener('scroll',endChk,{passive:true});window.addEventListener('resize',endChk);setTimeout(endChk,50);}
   var tabs=[].slice.call(document.querySelectorAll('.seg button')),pill=document.querySelector('.seg-pill'),grid=document.getElementById('tiles');
   function placePill(){var b=document.querySelector('.seg button[aria-selected=true]');if(!b||!pill)return;pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-6)+'px)';}
   var HASH={all:'#work',product:'#product',brand:'#brand',web:'#web'};
@@ -541,7 +581,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   function select(set){
     if(!grid)return;
     tabs.forEach(function(b){var on=b.dataset.set===set;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)grid.setAttribute('aria-labelledby',b.id);});
-    placePill();if(set===cur)return;cur=set;
+    placePill();var sb=document.querySelector('.seg button[aria-selected=true]');if(sb&&sb.scrollIntoView&&segEl.scrollWidth>segEl.clientWidth)segEl.scrollTo({left:Math.max(0,sb.offsetLeft-segEl.clientWidth/2+sb.offsetWidth/2),behavior:reduce?'auto':'smooth'});if(set===cur)return;cur=set;
     var items=[].slice.call(grid.children);
     function apply(){items.forEach(function(li){var on=li.dataset.sets.split(' ').indexOf(set)>-1;li.hidden=!on;li.style.order=set==='all'?'':(li.getAttribute('data-o-'+set)||0);});}
     if(reduce){apply();return;}

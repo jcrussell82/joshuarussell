@@ -376,6 +376,24 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 
 /* about page: clear the floating header */
 #about{padding-top:clamp(140px,14vw,190px)}
+/* mobile menu: Contact stays a button, the rest opens from a menu button */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin-left:-28px;border:0;border-radius:999px;background:transparent;cursor:pointer;pointer-events:auto;order:3}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .menu-btn.open span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .m-menu{position:absolute;top:calc(100% + 10px);left:16px;right:16px;pointer-events:auto;background:#fff;border-radius:24px;padding:12px;box-shadow:0 24px 60px -20px rgba(20,27,54,.45);display:grid;gap:2px;animation:mIn .28s cubic-bezier(.2,.8,.2,1)}
+  .m-menu[hidden]{display:none}
+  .m-menu a{font:600 20px var(--head);color:var(--ink);text-decoration:none;padding:14px 16px;border-radius:14px}
+  .m-menu a:hover,.m-menu a:focus-visible{background:var(--mist)}
+  .m-menu a[aria-current]{color:var(--blue)}
+  .m-menu .m-cta{display:none}
+}
+@keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+@media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{margin-left:-14px;width:44px}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -406,7 +424,18 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <li><a href="#testimonials">Testimonials</a></li>
       <li><a class="cta" href="../contact/">Contact</a></li>
     </ul></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
+  <div class="m-menu" id="m-menu" hidden>
+    <a href="../#work">Work</a><a href="../about/">About</a><a href="#testimonials">Testimonials</a><a class="m-cta" href="../contact/">Contact</a>
+  </div>
+  <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
+    function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}
+    b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
+    window.addEventListener('resize',function(){if(innerWidth>860)set(false);});})();</script>
 </header>
 
 <main id="top">
