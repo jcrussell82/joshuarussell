@@ -727,6 +727,8 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){co.disconnect();run();}},{threshold:.4});co.observe(document.querySelector('.hero'));}
     else run();
   }
+  /* arriving from another page via Work: show Work as the current page */
+  if(location.hash==='#work'){[].forEach.call(document.querySelectorAll('header.site a[href="#work"]'),function(w){w.setAttribute('aria-current','page');});}
   /* logo / Work on the homepage: glide to the top and replay the tile entrance, so the click feels acknowledged */
   [].forEach.call(document.querySelectorAll('header.site a[href="#top"],header.site a[href="#work"]'),function(a){
     a.addEventListener('click',function(e){
