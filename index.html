@@ -409,6 +409,10 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 @keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
 @media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{width:44px}}
+
+/* current page in the navigation */
+nav a[aria-current="page"]:not(.cta){color:var(--blue);background:rgba(72,111,238,.1)}
+.m-menu a[aria-current="page"]{color:var(--blue)}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -442,7 +446,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="m-menu" id="m-menu" hidden>
-    <a href="#work">Work</a><a href="about/">About</a><a href="about/#testimonials">Testimonials</a><a class="m-cta" href="contact/">Contact</a>
+    <a href="#work" aria-current="page">Work</a><a href="about/">About</a><a href="about/#testimonials">Testimonials</a><a class="m-cta" href="contact/">Contact</a>
   </div>
   <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
     function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}
@@ -724,6 +728,20 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){co.disconnect();run();}},{threshold:.4});co.observe(document.querySelector('.hero'));}
     else run();
   }
+  /* logo / Work on the homepage: glide to the top and replay the tile entrance, so the click feels acknowledged */
+  [].forEach.call(document.querySelectorAll('header.site a[href="#top"],header.site a[href="#work"]'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();var g=document.getElementById('tiles'),seg=document.querySelector('.work-head .seg');
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+      if(reduce||!g)return;
+      setTimeout(function(){
+        g.classList.remove('intro');if(seg)seg.style.animation='none';void g.offsetWidth;
+        g.classList.add('intro');if(seg)seg.style.animation='';
+        setTimeout(function(){g.classList.remove('intro');},2400);
+      },Math.min(700,window.scrollY*0.6));
+    });
+  });
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     var id=a.getAttribute('href').slice(1);
     if(id&&id!=='art-direction'&&!document.getElementById(id)){a.addEventListener('click',function(e){e.preventDefault();});}
