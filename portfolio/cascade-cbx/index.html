@@ -39,13 +39,12 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     <nav aria-label="Primary"><ul>
       <li><a href="../../#work">Work</a></li>
       <li><a href="../../about/">About</a></li>
-      <li><a href="../../about/#testimonials">Testimonials</a></li>
-      <li><a class="cta" href="../../contact/">Contact</a></li>
+      <li><a href="../../contact/">Contact</a></li>
     </ul></nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="m-menu" id="m-menu" hidden>
-    <a href="../../#work">Work</a><a href="../../about/">About</a><a href="../../about/#testimonials">Testimonials</a><a class="m-cta" href="../../contact/">Contact</a>
+    <a href="../../#work">Work</a><a href="../../about/">About</a><a href="../../contact/">Contact</a>
   </div>
   <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
     function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}

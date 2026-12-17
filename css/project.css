@@ -375,3 +375,7 @@ html.h-on .work.no-intro .hscroll{margin-top:-96px}
 @keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
 @media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{width:44px}}
+
+/* current page in the navigation */
+nav a[aria-current="page"]{color:var(--blue);background:rgba(72,111,238,.1)}
+.m-menu a[aria-current="page"]{color:var(--blue)}
