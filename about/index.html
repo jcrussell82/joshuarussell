@@ -379,7 +379,7 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 /* mobile menu: Contact stays a button, the rest opens from a menu button */
 .menu-btn{display:none}
 @media (max-width:860px){
-  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin-left:-28px;border:0;border-radius:999px;background:transparent;cursor:pointer;pointer-events:auto;order:3}
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin-left:0;border:0;border-radius:999px;background:transparent;cursor:pointer;pointer-events:auto;order:3}
   .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   .menu-btn.open span:first-child{transform:translateY(4px) rotate(45deg)}
   .menu-btn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
@@ -389,11 +389,12 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
   .m-menu a{font:600 20px var(--head);color:var(--ink);text-decoration:none;padding:14px 16px;border-radius:14px}
   .m-menu a:hover,.m-menu a:focus-visible{background:var(--mist)}
   .m-menu a[aria-current]{color:var(--blue)}
-  .m-menu .m-cta{display:none}
+  header.site nav{display:none}
+  .m-menu .m-cta{color:var(--blue)}
 }
 @keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
-@media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{margin-left:-14px;width:44px}}
+@media (max-width:400px){header.site .logo{height:42px}header.site .wrap{gap:22px;padding-left:16px}.menu-btn{width:44px}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
