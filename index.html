@@ -426,6 +426,19 @@ nav a[aria-current="page"]:not(.cta){color:var(--blue);background:rgba(72,111,23
 .t-white{background:#fff;color:var(--navy)}
 .f-tile[data-icon]{pointer-events:auto;cursor:default}
 .f-tile[data-icon] svg{width:88%!important;height:88%!important;transform:none!important}
+
+/* icon cards lead to the two sides: Impact (left), Playground (right) */
+a.f-tile[data-icon]{position:relative;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+a.f-tile[data-icon]:hover,a.f-tile[data-icon]:focus-visible{transform:translateY(-4px) scale(1.04);box-shadow:0 40px 80px -26px rgba(72,111,238,.38),0 10px 26px -14px rgba(20,27,54,.12)}
+a.f-tile[data-icon]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+a.f-tile[data-icon]:after{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:600 13px var(--head);color:var(--blue);
+  background:#fff;padding:7px 12px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(20,27,54,.35);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+a.f-tile[data-icon="idea"]:after{content:"\2190  Impact"}
+a.f-tile[data-icon="brainstorm"]:after{content:"Playground  \2192"}
+a.f-tile[data-icon]:hover:after,a.f-tile[data-icon]:focus-visible:after{opacity:1;transform:translate(-50%,0)}
+.m-sides{display:none}
+@media (max-width:860px){.m-sides{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .m-sides a{font:600 14px var(--head);color:var(--blue);text-decoration:none;background:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 10px 24px -16px rgba(72,111,238,.5)}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -443,6 +456,8 @@ document.addEventListener('click',function(e){
 },true);
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform')gtag('event','contact_form_submit',{page:location.pathname});},true);
 </script>
+<link rel="stylesheet" href="css/sides.css">
+<script src="js/sides.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -477,7 +492,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <img class="f-photo" src="img/josh.webp" alt="">
     </div></div></div>
     <div class="fl" data-d="14" style="--x:min(23%,calc(50% - 400px));--y:58%;--w:108px;--dl:.15s"><div class="fl-p"><div class="fl-b" style="--fd:6s;--fo:-2s">
-      <div class="f-tile t-white" data-icon="idea" role="img" aria-label="Idea icon"></div>
+      <a class="f-tile t-white" data-icon="idea" href="impact/" aria-label="Impact: measurable results from my work"></a>
     </div></div></div>
     <div class="fl" data-d="32" style="--x:12%;--y:80%;--w:190px;--dl:.25s"><div class="fl-p"><div class="fl-b" style="--fd:8s;--fo:-4s">
       <div class="f-stat s-white"><b><span class="count" data-to="19">19</span>+</b><span>Years of experience</span></div>
@@ -490,7 +505,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <div class="f-stat s-white"><b><span class="count" data-to="300">300</span>+</b><span>Organizations served</span></div>
     </div></div></div>
     <div class="fl" data-d="30" style="--x:max(77%,calc(50% + 400px));--y:58%;--w:108px;--dl:.2s"><div class="fl-p"><div class="fl-b" style="--fd:6s;--fo:-2.5s">
-      <div class="f-tile t-white" data-icon="brainstorm" role="img" aria-label="Brainstorm icon"></div>
+      <a class="f-tile t-white" data-icon="brainstorm" href="playground/" aria-label="Playground: my experimental side projects"></a>
     </div></div></div>
     <div class="fl" data-d="16" style="--x:88%;--y:80%;--w:200px;--dl:.3s"><div class="fl-p"><div class="fl-b" style="--fd:8.5s;--fo:-5s">
       <div class="f-stat s-white"><b><span class="count" data-to="12">12</span>+</b><span>Years leading design</span></div>
@@ -510,6 +525,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <div><b><span class="count" data-to="300">300</span>+</b><span>Organizations served</span></div>
       <div><b><span class="count" data-to="12">12</span>+</b><span>Years leading design</span></div>
     </div>
+    <nav class="m-sides" aria-label="More"><a href="impact/">&larr; Impact</a><a href="playground/">Playground &rarr;</a></nav>
   </div>
 </section>
 

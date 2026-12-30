@@ -1,0 +1,28 @@
+/* Home sits between two sides: Impact to the left, Playground to the right.
+   Moving between them slides the whole page (cross-document View Transitions;
+   browsers without support simply load the page). */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.62s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* content moves left: the next page comes in from the right */
+html:active-view-transition-type(slide-left)::view-transition-old(root){animation:vtOutLeft .62s cubic-bezier(.65,0,.35,1) both}
+html:active-view-transition-type(slide-left)::view-transition-new(root){animation:vtInRight .62s cubic-bezier(.65,0,.35,1) both}
+/* content moves right: the next page comes in from the left */
+html:active-view-transition-type(slide-right)::view-transition-old(root){animation:vtOutRight .62s cubic-bezier(.65,0,.35,1) both}
+html:active-view-transition-type(slide-right)::view-transition-new(root){animation:vtInLeft .62s cubic-bezier(.65,0,.35,1) both}
+@keyframes vtOutLeft{to{transform:translateX(-100%)}}
+@keyframes vtInRight{from{transform:translateX(100%)}}
+@keyframes vtOutRight{to{transform:translateX(100%)}}
+@keyframes vtInLeft{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* "back to home" edge control on the side pages */
+.edge-home{position:fixed;top:50%;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;
+  font:600 14px var(--head);text-decoration:none;transform:translateY(-50%);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}
+.edge-home svg{width:18px;height:18px;flex:none}
+.edge-home.right{right:clamp(12px,2vw,28px)}
+.edge-home.left{left:clamp(12px,2vw,28px)}
+.edge-home.right:hover{transform:translate(4px,-50%)}
+.edge-home.left:hover{transform:translate(-4px,-50%)}
+.edge-home:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:1360px){.edge-home{top:auto;bottom:22px;transform:none}.edge-home.right:hover,.edge-home.left:hover{transform:none}}
