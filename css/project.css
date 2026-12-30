@@ -401,3 +401,5 @@ nav a[aria-current="page"]{color:var(--blue);background:rgba(72,111,238,.1)}
 .banner.dark .sub{color:#C9D3F2}
 .banner.dark .down{color:#fff}
 .stat b{font-size:clamp(28px,2.6vw,40px)}
+/* Soft banner: a photo-led hero washed back to match the light project banners */
+.banner-bg.soft{background-position:center;opacity:.12;filter:saturate(.8);animation:none}
