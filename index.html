@@ -350,7 +350,7 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.me-float{animation:none}.md{opacity:.9;transform:none;transition:none}}
 
 /* selected work grid */
-.work{padding-top:clamp(116px,10vw,140px)}
+.work{padding-top:clamp(24px,3vw,40px)}
 .work-head .eyebrow{font:500 15px var(--body);color:var(--blue);margin:0}
 .work-head h1{font-size:clamp(36px,4.6vw,60px);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:8px auto 28px}
 .tiles{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
@@ -410,6 +410,7 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 /* current page in the navigation */
 nav a[aria-current="page"]:not(.cta){color:var(--blue);background:rgba(72,111,238,.1)}
 .m-menu a[aria-current="page"]{color:var(--blue)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(244,247,255,0),#F4F7FF)}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -454,12 +455,54 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
 </header>
 
 <main id="top">
+<section class="hero" id="hero" aria-labelledby="h-hero">
+  <canvas class="aura" aria-hidden="true"></canvas>
+  <div class="field" aria-hidden="true">
+    <div class="fl" data-d="26" style="--x:13%;--y:36%;--w:190px;--dl:.05s"><div class="fl-p"><div class="fl-b" style="--fd:7s">
+      <img class="f-photo" src="img/josh.webp" alt="">
+    </div></div></div>
+    <div class="fl" data-d="14" style="--x:min(23%,calc(50% - 400px));--y:58%;--w:108px;--dl:.15s"><div class="fl-p"><div class="fl-b" style="--fd:6s;--fo:-2s">
+      <div class="f-tile t-blue pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+    </div></div></div>
+    <div class="fl" data-d="32" style="--x:12%;--y:80%;--w:190px;--dl:.25s"><div class="fl-p"><div class="fl-b" style="--fd:8s;--fo:-4s">
+      <div class="f-stat s-navy"><b><span class="count" data-to="19">19</span>+</b><span>Years of experience</span></div>
+    </div></div></div>
+    <div class="fl" hidden data-d="20" style="--x:17%;--y:82%;--w:104px;--dl:.35s"><div class="fl-p"><div class="fl-b" style="--fd:6.5s;--fo:-1s">
+      <img class="f-shot" src="img/goals-ring.webp" alt="">
+    </div></div></div>
+
+    <div class="fl" data-d="22" style="--x:87%;--y:36%;--w:190px;--dl:.1s"><div class="fl-p"><div class="fl-b" style="--fd:7.5s;--fo:-3s">
+      <div class="f-stat s-white"><b><span class="count" data-to="300">300</span>+</b><span>Organizations served</span></div>
+    </div></div></div>
+    <div class="fl" data-d="30" style="--x:max(77%,calc(50% + 400px));--y:58%;--w:108px;--dl:.2s"><div class="fl-p"><div class="fl-b" style="--fd:6s;--fo:-2.5s">
+      <div class="f-tile t-mint rocket"><svg viewBox="0 0 512.115 512.115" fill="currentColor"><path d="m508.635 15.252c-1.169-5.996-5.856-10.683-11.853-11.852-73.976-14.425-167.282 17.758-246.873 83.116-20.689-10.043-44.469-13.775-67.376-10.486-24.926 3.579-47.5 14.87-65.282 32.652l-96.898 96.898c-4.105 4.105-5.474 10.212-3.511 15.676 1.963 5.465 6.902 9.306 12.683 9.861l98.516 9.467c-1.807 3.854-3.547 7.716-5.201 11.587-8.028 18.788-4.042 39.432 10.404 53.877l72.741 72.741c9.511 9.511 21.708 14.488 34.293 14.488 6.53 0 13.166-1.34 19.584-4.083 3.926-1.677 7.842-3.442 11.75-5.277l9.492 98.779c.556 5.779 4.397 10.719 9.861 12.682 1.655.594 3.369.883 5.068.883 3.911 0 7.746-1.532 10.608-4.394l96.899-96.898c35.199-35.2 43.721-88.735 22.051-132.901 65.602-79.849 97.33-173.547 83.044-246.816zm-208.748 318.915-122.02-122.02c16.385-25.836 36.318-50.663 59.101-73.446 38.697-38.697 82.367-68.404 125.709-86.92l97.494 97.494c-14.766 34.631-36.664 69.554-64.685 101.975-7.018 8.12-14.471 16.132-22.153 23.815-22.783 22.784-47.61 42.718-73.446 59.102zm159.763-304.243c7.208 0 14.279.426 21.166 1.289 3.33 26.762-.009 56.425-9.289 86.991l-77.787-77.786c22.679-6.885 44.91-10.494 65.91-10.494zm-395.59 174.375 74.403-74.404c22.579-22.579 56.307-30.372 86.275-21.148-3.021 2.866-6.018 5.777-8.983 8.742-28.916 28.916-53.593 60.997-72.764 94.395zm184.013 157.311c-7.388 3.157-15.192 1.65-20.875-4.032l-72.741-72.741c-5.682-5.682-7.188-13.485-4.031-20.875 3.573-8.36 7.541-16.688 11.88-24.951l110.718 110.719c-8.263 4.339-16.591 8.307-24.951 11.88zm134.255 12.148-74.405 74.404-7.611-79.211c33.341-19.158 65.366-43.802 94.235-72.672 2.999-2.998 5.949-6.056 8.872-9.138 9.525 30.057 1.905 63.621-21.091 86.617z"/><path d="m365.409 146.626c-19.097-19.096-50.168-19.095-69.263 0-19.096 19.096-19.096 50.167 0 69.263 9.25 9.25 21.549 14.345 34.632 14.345 13.082 0 25.381-5.095 34.631-14.345 19.095-19.096 19.095-50.167 0-69.263zm-21.213 48.05c-3.584 3.584-8.35 5.558-13.418 5.558-5.069 0-9.835-1.974-13.419-5.558-7.398-7.399-7.398-19.438 0-26.837 3.699-3.699 8.559-5.549 13.418-5.549 4.86 0 9.72 1.85 13.419 5.549 7.398 7.399 7.398 19.438 0 26.837z"/><path d="m146.639 365.582c-5.857-5.858-15.355-5.858-21.213 0l-120.926 120.926c-5.858 5.858-5.858 15.355 0 21.213 2.929 2.929 6.768 4.394 10.606 4.394s7.678-1.464 10.606-4.394l120.926-120.926c5.859-5.858 5.859-15.355.001-21.213z"/><path d="m57.746 379.587 40.843-40.842c5.858-5.858 5.858-15.355 0-21.213-5.856-5.858-15.354-5.857-21.213 0l-40.843 40.842c-5.858 5.858-5.858 15.355 0 21.213 2.929 2.929 6.768 4.394 10.606 4.394 3.839-.001 7.679-1.466 10.607-4.394z"/><path d="m173.477 413.632-40.842 40.842c-5.858 5.858-5.858 15.355 0 21.213 2.929 2.929 6.768 4.394 10.606 4.394s7.678-1.464 10.606-4.394l40.842-40.842c5.858-5.858 5.858-15.355 0-21.213-5.857-5.858-15.355-5.858-21.212 0z"/></svg></div>
+    </div></div></div>
+    <div class="fl" data-d="16" style="--x:88%;--y:80%;--w:200px;--dl:.3s"><div class="fl-p"><div class="fl-b" style="--fd:8.5s;--fo:-5s">
+      <div class="f-stat s-blue"><b><span class="count" data-to="12">12</span>+</b><span>Years leading design</span></div>
+    </div></div></div>
+    <div class="fl" hidden data-d="36" style="--x:72%;--y:84%;--w:84px;--dl:.4s"><div class="fl-p"><div class="fl-b" style="--fd:5.5s;--fo:-1.5s">
+      <div class="f-tile t-lilac small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></div>
+    </div></div></div>
+  </div>
+
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="sr-only">Joshua Russell · </span>Senior Designer &amp; Art Director</div>
+    <h1 id="h-hero">I bring <em class="mag" aria-label="clarity"><span class="mag-t" aria-hidden="true">clarity</span></em> to complex challenges.</h1>
+    <p class="lede">I connect design, strategy, and technology to create intuitive products, compelling brands, and effective digital&nbsp;experiences.</p>
+    <div class="btns hero-btns"><a class="btn dark" href="#work">See my work</a><a class="btn ghost" href="contact/">Get in touch</a></div>
+    <div class="m-stats">
+      <div><b><span class="count" data-to="19">19</span>+</b><span>Years of experience</span></div>
+      <div><b><span class="count" data-to="300">300</span>+</b><span>Organizations served</span></div>
+      <div><b><span class="count" data-to="12">12</span>+</b><span>Years leading design</span></div>
+    </div>
+  </div>
+</section>
 
 
 <section id="work" class="work" aria-labelledby="h-work">
   <div class="wrap">
     <div class="work-head">
-      <h1 id="h-work" class="sr-only">Selected work by Joshua Russell, Senior Designer &amp; Art Director</h1>
+      <h2 id="h-work" class="sr-only">Selected work</h2>
       <div class="seg" role="tablist" aria-label="Type of work">
         <button role="tab" id="tab-all" aria-controls="tiles" aria-selected="true" data-set="all">All work</button>
         <button role="tab" id="tab-product" aria-controls="tiles" aria-selected="false" tabindex="-1" data-set="product">Product &amp; UX</button>
@@ -731,13 +774,14 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     a.addEventListener('click',function(e){
       e.preventDefault();if(a.getAttribute('href')==='#work'){[].forEach.call(document.querySelectorAll('header.site a[href="#work"]'),function(w){w.setAttribute('aria-current','page');});}var g=document.getElementById('tiles'),seg=document.querySelector('.work-head .seg');
       try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}
-      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+      var toWork=a.getAttribute('href')==='#work',wk=document.getElementById('work');
+      window.scrollTo({top:toWork&&wk?Math.max(0,wk.getBoundingClientRect().top+scrollY-110):0,behavior:reduce?'auto':'smooth'});
       if(reduce||!g)return;
       setTimeout(function(){
         g.classList.remove('intro');if(seg)seg.style.animation='none';void g.offsetWidth;
         g.classList.add('intro');if(seg)seg.style.animation='';
         setTimeout(function(){g.classList.remove('intro');},2400);
-      },Math.min(700,window.scrollY*0.6));
+      },Math.min(700,Math.abs(window.scrollY-(toWork&&wk?wk.offsetTop:0))*0.6));
     });
   });
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
