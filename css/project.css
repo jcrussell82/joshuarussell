@@ -1,3 +1,5 @@
+/* keep the layout the same width whether or not the page scrolls */
+html{scrollbar-gutter:stable}
 /* Shared styles for project / case-study pages */
 :root{
   --navy:#141B36; --ink:#222B45; --blue:#486FEE; --blue-text:#3557D6; --mist:#F4F7FF; --white:#fff;
