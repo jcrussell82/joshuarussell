@@ -403,3 +403,6 @@ nav a[aria-current="page"]{color:var(--blue);background:rgba(72,111,238,.1)}
 .stat b{font-size:clamp(28px,2.6vw,40px)}
 /* Soft banner: a photo-led hero washed back to match the light project banners */
 .banner-bg.soft{background-position:center;opacity:.12;filter:saturate(.8);animation:none}
+/* Echo: the full email on its own, centered */
+.gallery.echo-solo{grid-template-columns:minmax(0,640px);justify-content:center}
+.gallery.echo-solo .longpage .lp-scroll{height:min(82vh,1000px)}
