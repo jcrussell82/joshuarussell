@@ -384,9 +384,13 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.tiles.swap .tl{animation:none!important}.tile img{transition:none}}
 
 /* entrance: same motion as the old banner (fade + rise, staggered) */
-.work-head .seg{animation:copyIn .9s cubic-bezier(.2,.8,.2,1) .05s both}
+.js-sr .work-head:not(.in) .seg{opacity:0}
+.work-head.in .seg{animation:copyIn .9s cubic-bezier(.2,.8,.2,1) both}
+/* scroll reveal: cards fade and rise as they enter, staggered across each row */
+.tiles.sr .tl:not(.in) .tile{opacity:0}
+.tiles.sr .tl.in .tile{animation:copyIn .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--rd,0s)}
 .tiles.intro .tile{animation:copyIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.18s + var(--i,0) * 80ms)}
-@media (prefers-reduced-motion:reduce){.work-head .seg,.tiles.intro .tile{animation:none}}
+@media (prefers-reduced-motion:reduce){.work-head .seg,.work-head.in .seg,.tiles.intro .tile,.tiles.sr .tl.in .tile{animation:none}.js-sr .work-head:not(.in) .seg,.tiles.sr .tl:not(.in) .tile{opacity:1}}
 /* mobile menu: Contact stays a button, the rest opens from a menu button */
 .menu-btn{display:none}
 @media (max-width:860px){
@@ -520,7 +524,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
         <i class="seg-pill" aria-hidden="true"></i>
       </div>
     </div>
-    <ul class="tiles intro" id="tiles" role="tabpanel" aria-labelledby="tab-all">
+    <ul class="tiles" id="tiles" role="tabpanel" aria-labelledby="tab-all">
       <li class="tl" style="--i:0" data-sets="all brand web" data-o-all="0" data-o-brand="0" data-o-web="3"><a class="tile" href="portfolio/cascade-cbx/">
         <span class="tile-img"><img src="img/tiles/cascade.webp" alt="" loading="lazy" width="960" height="600"></span>
         <div class="tile-cap"><h3>Cascade CBX Sport</h3><p>Campaign &amp; creative direction</p></div>
@@ -632,6 +636,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   var HASH={all:'#work',product:'#product',brand:'#brand',web:'#web'};
   var cur='all',busy=null;
   function select(set){
+    if(window.__srDone)window.__srDone();
     if(!grid)return;
     tabs.forEach(function(b){var on=b.dataset.set===set;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)grid.setAttribute('aria-labelledby',b.id);});
     placePill();var sb=document.querySelector('.seg button[aria-selected=true]');if(sb&&sb.scrollIntoView&&segEl.scrollWidth>segEl.clientWidth)segEl.scrollTo({left:Math.max(0,sb.offsetLeft-segEl.clientWidth/2+sb.offsetWidth/2),behavior:reduce?'auto':'smooth'});if(set===cur)return;cur=set;
@@ -661,7 +666,24 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   window.addEventListener('hashchange',fromHash);window.addEventListener('resize',placePill);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placePill);
   placePill();fromHash();
-  setTimeout(function(){grid&&grid.classList.remove('intro');},2400);
+  /* reveal the tabs and cards as they scroll into view */
+  (function(){
+    var head=document.querySelector('.work-head');
+    if(!grid||!('IntersectionObserver' in window)||reduce)return;
+    document.documentElement.classList.add('js-sr');grid.classList.add('sr');
+    var io=new IntersectionObserver(function(es){
+      var hits=es.filter(function(e){return e.isIntersecting;}).map(function(e){return e.target;});
+      hits.sort(function(a,b){return a.offsetTop-b.offsetTop||a.offsetLeft-b.offsetLeft;});
+      var rowTop=null,col=0;
+      hits.forEach(function(t){
+        if(t.classList.contains('tl')){if(t.offsetTop!==rowTop){rowTop=t.offsetTop;col=0;}t.style.setProperty('--rd',(col++*90)+'ms');}
+        t.classList.add('in');io.unobserve(t);
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.12});
+    if(head)io.observe(head);
+    [].forEach.call(grid.querySelectorAll('.tl'),function(t){io.observe(t);});
+    window.__srDone=function(){grid.classList.remove('sr');if(head)head.classList.add('in');io.disconnect();};
+  })();
 
 
   /* hero intro + parallax */
@@ -787,7 +809,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       window.scrollTo({top:toWork&&wk?Math.max(0,wk.getBoundingClientRect().top+scrollY-110):0,behavior:reduce?'auto':'smooth'});
       if(reduce||!g)return;
       setTimeout(function(){
-        g.classList.remove('intro');if(seg)seg.style.animation='none';void g.offsetWidth;
+        if(window.__srDone)window.__srDone();g.classList.remove('intro');if(seg)seg.style.animation='none';void g.offsetWidth;
         g.classList.add('intro');if(seg)seg.style.animation='';
         setTimeout(function(){g.classList.remove('intro');},2400);
       },Math.min(700,Math.abs(window.scrollY-(toWork&&wk?wk.offsetTop:0))*0.6));
