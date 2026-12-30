@@ -410,7 +410,8 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 /* current page in the navigation */
 nav a[aria-current="page"]:not(.cta){color:var(--blue);background:rgba(72,111,238,.1)}
 .m-menu a[aria-current="page"]{color:var(--blue)}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(244,247,255,0),#F4F7FF)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,247,255,0),#F4F7FF)}
+.hero .field{z-index:1}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -487,8 +488,8 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
 
   <div class="hero-copy">
     <div class="eyebrow"><span class="sr-only">Joshua Russell · </span>Senior Designer &amp; Art Director</div>
-    <h1 id="h-hero">I bring <em class="mag" aria-label="clarity"><span class="mag-t" aria-hidden="true">clarity</span></em> to complex challenges.</h1>
-    <p class="lede">I connect design, strategy, and technology to create intuitive products, compelling brands, and effective digital&nbsp;experiences.</p>
+    <h1 id="h-hero">Clarity through <em class="mag" aria-label="creativity."><span class="mag-t" aria-hidden="true">creativity.</span></em></h1>
+    <p class="lede">I connect strategy, design, and technology to create intuitive products, compelling brands, and effective digital&nbsp;experiences.</p>
     <div class="btns hero-btns"><a class="btn dark" href="#work">See my work</a><a class="btn ghost" href="contact/">Get in touch</a></div>
     <div class="m-stats">
       <div><b><span class="count" data-to="19">19</span>+</b><span>Years of experience</span></div>
