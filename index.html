@@ -353,27 +353,24 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 .work{padding-top:clamp(116px,10vw,140px)}
 .work-head .eyebrow{font:500 15px var(--body);color:var(--blue);margin:0}
 .work-head h1{font-size:clamp(36px,4.6vw,60px);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:8px auto 28px}
-.tiles{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tiles{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
 .work .wrap{max-width:none;padding-left:clamp(16px,2vw,28px);padding-right:clamp(16px,2vw,28px)}
 @keyframes tl-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .tl[hidden]{display:none}
 .tl{will-change:transform}
 .tl.leave{transition:transform .28s ease,opacity .28s ease;transform:scale(.6);opacity:0}
-.tile{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:transparent;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0);color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -26px rgba(20,27,54,.55)}
-.tile img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border-radius:inherit;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.tile:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(20,27,54,.01) 38%,rgba(20,27,54,.3) 62%,rgba(20,27,54,.94) 100%);z-index:0}
-.tile-ov{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 22px;z-index:1}
-.tile-ov h3{font:600 clamp(19px,1.6vw,23px)/1.15 var(--head);margin:0 0 6px;color:#fff}
-.tile-ov p{font:400 14.5px/1.4 var(--body);color:#C9D3F2;margin:0}
-.tile-btn{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--head);color:var(--navy);background:#fff;padding:9px 15px;border-radius:999px;transition:background .25s,color .25s}
-.tile-btn svg{width:15px;height:15px;transition:transform .25s}
-.tile:hover img,.tile:focus-visible img{transform:scale(1.05)}
-.tile:hover .tile-btn,.tile:focus-visible .tile-btn{background:var(--blue);color:#fff}
-.tile:hover .tile-btn svg{transform:translateX(3px)}
-.tile:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.tile{display:block;color:var(--ink);text-decoration:none;border-radius:16px}
+.tile-img{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#E6EBF8;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
+.tile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile-cap{padding:14px 2px 6px}
+.tile-cap h3{font:600 clamp(17px,1.35vw,20px)/1.2 var(--head);margin:0 0 4px;color:var(--navy);transition:color .25s}
+.tile-cap p{font:400 14.5px/1.4 var(--body);color:#5B6479;margin:0}
+.tile:hover .tile-img img,.tile:focus-visible .tile-img img{transform:scale(1.04)}
+.tile:hover h3,.tile:focus-visible h3{color:var(--blue)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
 @media (max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:780px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile-ov{padding:16px}.tile-ov p{font-size:13px;margin-bottom:12px}.tile-btn{padding:8px 12px;font-size:12.5px}}
-@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:4/3}}
+@media (max-width:780px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile-cap p{font-size:13.5px}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
 @media (max-width:640px){
   .work-head{margin-left:calc(-1 * clamp(16px,2vw,28px));margin-right:calc(-1 * clamp(16px,2vw,28px))}
   .seg{display:flex;max-width:none;width:100%;background:none;box-shadow:none;border:0;border-radius:0;padding:4px clamp(16px,2vw,28px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -473,68 +470,68 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
     </div>
     <ul class="tiles intro" id="tiles" role="tabpanel" aria-labelledby="tab-all">
       <li class="tl" style="--i:0" data-sets="all brand web" data-o-all="0" data-o-brand="0" data-o-web="3"><a class="tile" href="portfolio/cascade-cbx/">
-        <img src="img/tiles/cascade.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Cascade CBX Sport</h3><p>Campaign &amp; creative direction</p></div>
+        <span class="tile-img"><img src="img/tiles/cascade.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Cascade CBX Sport</h3><p>Campaign &amp; creative direction</p></div>
       </a></li>
       <li class="tl" style="--i:1" data-sets="all product" data-o-all="1" data-o-product="0"><a class="tile" href="portfolio/goals-com/">
-        <img src="img/tiles/goals.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Goals.com</h3><p>Sales performance SaaS</p></div>
+        <span class="tile-img"><img src="img/tiles/goals.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Goals.com</h3><p>Sales performance SaaS</p></div>
       </a></li>
-      <li class="tl" style="--i:2" data-sets="all web" data-o-all="2" data-o-web="0"><a class="tile" href="portfolio/scobie-wealth-management/">
-        <img src="img/tiles/scobie.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Scobie Wealth</h3><p>Wealth management website</p></div>
+      <li class="tl" style="--i:2" data-sets="all brand" data-o-all="2" data-o-brand="1"><a class="tile" href="portfolio/adg-promotional-products/">
+        <span class="tile-img"><img src="img/tiles/adg.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>ADG Promotional Products</h3><p>Catalogs, email &amp; campaigns</p></div>
       </a></li>
-      <li class="tl" style="--i:3" data-sets="all brand" data-o-all="3" data-o-brand="2"><a class="tile" href="portfolio/paragon-new/">
-        <img src="img/tiles/paragon.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Paragon</h3><p>Brand &amp; print collateral</p></div>
+      <li class="tl" style="--i:3" data-sets="all web" data-o-all="3" data-o-web="0"><a class="tile" href="portfolio/scobie-wealth-management/">
+        <span class="tile-img"><img src="img/tiles/scobie.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Scobie Wealth</h3><p>Wealth management website</p></div>
       </a></li>
-      <li class="tl" style="--i:4" data-sets="all product brand" data-o-all="4" data-o-product="1" data-o-brand="5"><a class="tile" href="portfolio/dayspear/">
-        <img src="img/tiles/dayspear.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>DaySpear</h3><p>Workforce management SaaS</p></div>
+      <li class="tl" style="--i:4" data-sets="all brand" data-o-all="4" data-o-brand="3"><a class="tile" href="portfolio/paragon-new/">
+        <span class="tile-img"><img src="img/tiles/paragon.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Paragon</h3><p>Brand &amp; print collateral</p></div>
       </a></li>
-      <li class="tl" style="--i:5" data-sets="all product brand web" data-o-all="5" data-o-product="9" data-o-brand="3" data-o-web="4"><a class="tile" href="portfolio/nuraflo/">
-        <img src="img/tiles/nuraflo.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Nuraflo</h3><p>Brand &amp; product concept</p></div>
+      <li class="tl" style="--i:5" data-sets="all product brand" data-o-all="5" data-o-product="1" data-o-brand="6"><a class="tile" href="portfolio/dayspear/">
+        <span class="tile-img"><img src="img/tiles/dayspear.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>DaySpear</h3><p>Workforce management SaaS</p></div>
       </a></li>
       <li class="tl" style="--i:6" data-sets="all product" data-o-all="6" data-o-product="2"><a class="tile" href="portfolio/651-carpets-platform/">
-        <img src="img/tiles/carpets.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>651 Carpets</h3><p>Operations platform</p></div>
+        <span class="tile-img"><img src="img/tiles/carpets.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>651 Carpets</h3><p>Operations platform</p></div>
       </a></li>
-      <li class="tl" style="--i:7" data-sets="all brand web" data-o-all="7" data-o-brand="1" data-o-web="5"><a class="tile" href="portfolio/campaigns/">
-        <img src="img/tiles/campaigns.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Campaigns</h3><p>Social, email &amp; paid</p></div>
+      <li class="tl" style="--i:7" data-sets="all brand web" data-o-all="7" data-o-brand="2" data-o-web="5"><a class="tile" href="portfolio/campaigns/">
+        <span class="tile-img"><img src="img/tiles/campaigns.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Campaigns</h3><p>Social, email &amp; paid</p></div>
       </a></li>
-      <li class="tl" style="--i:8" data-sets="all brand web" data-o-all="8" data-o-brand="4" data-o-web="2"><a class="tile" href="portfolio/stocker/">
-        <img src="img/tiles/stocker.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Stocker Insurance</h3><p>Insurance brand &amp; website</p></div>
+      <li class="tl" style="--i:8" data-sets="all brand web" data-o-all="8" data-o-brand="5" data-o-web="2"><a class="tile" href="portfolio/stocker/">
+        <span class="tile-img"><img src="img/tiles/stocker.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Stocker Insurance</h3><p>Insurance brand &amp; website</p></div>
       </a></li>
-      <li class="tl" style="--i:9" data-sets="all product brand" data-o-all="9" data-o-product="4" data-o-brand="6"><a class="tile" href="portfolio/advisorapex/">
-        <img src="img/tiles/advisorapex.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>AdvisorApex</h3><p>Financial planning tool</p></div>
+      <li class="tl" style="--i:9" data-sets="all product brand" data-o-all="9" data-o-product="4" data-o-brand="7"><a class="tile" href="portfolio/advisorapex/">
+        <span class="tile-img"><img src="img/tiles/advisorapex.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>AdvisorApex</h3><p>Financial planning tool</p></div>
       </a></li>
-      <li class="tl" style="--i:10" data-sets="all web" data-o-all="10" data-o-web="1"><a class="tile" href="portfolio/accura-healthcare/">
-        <img src="img/tiles/accura.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>Accura Healthcare</h3><p>Healthcare website</p></div>
+      <li class="tl" style="--i:10" data-sets="all product brand web" data-o-all="10" data-o-product="8" data-o-brand="4" data-o-web="4"><a class="tile" href="portfolio/nuraflo/">
+        <span class="tile-img"><img src="img/tiles/nuraflo.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Nuraflo</h3><p>Brand &amp; product concept</p></div>
       </a></li>
-      <li class="tl" style="--i:11" data-sets="all product" data-o-all="11" data-o-product="3"><a class="tile" href="portfolio/cbre-signvault/">
-        <img src="img/tiles/signvault.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>CBRE SignVault</h3><p>Sign management platform</p></div>
+      <li class="tl" style="--i:11" data-sets="all product" data-o-all="11" data-o-product="6"><a class="tile" href="portfolio/action-selling-learninglink/">
+        <span class="tile-img"><img src="img/tiles/learninglink.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>ActionSelling LearningLink</h3><p>Sales training platform</p></div>
       </a></li>
       <li class="tl" style="--i:11" data-sets="all product" data-o-all="12" data-o-product="5"><a class="tile" href="portfolio/woms/">
-        <img src="img/tiles/woms.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>WOMS</h3><p>Home project app</p></div>
+        <span class="tile-img"><img src="img/tiles/woms.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>WOMS</h3><p>Home project app</p></div>
       </a></li>
-      <li class="tl" style="--i:11" data-sets="all product" data-o-all="13" data-o-product="6"><a class="tile" href="portfolio/action-selling-learninglink/">
-        <img src="img/tiles/learninglink.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>ActionSelling LearningLink</h3><p>Sales training platform</p></div>
+      <li class="tl" style="--i:11" data-sets="all web" data-o-all="13" data-o-web="1"><a class="tile" href="portfolio/accura-healthcare/">
+        <span class="tile-img"><img src="img/tiles/accura.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>Accura Healthcare</h3><p>Healthcare website</p></div>
       </a></li>
-      <li class="tl" style="--i:11" data-sets="all product" data-o-all="14" data-o-product="7"><a class="tile" href="portfolio/buyselltrade/">
-        <img src="img/tiles/buyselltrade.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>BuySellTrade</h3><p>Collectibles marketplace</p></div>
+      <li class="tl" style="--i:11" data-sets="all product" data-o-all="14" data-o-product="3"><a class="tile" href="portfolio/cbre-signvault/">
+        <span class="tile-img"><img src="img/tiles/signvault.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>CBRE SignVault</h3><p>Sign management platform</p></div>
       </a></li>
-      <li class="tl" style="--i:11" data-sets="all product" data-o-all="15" data-o-product="8"><a class="tile" href="portfolio/travelplanner/">
-        <img src="img/tiles/journeymapper.webp" alt="" loading="lazy" width="800" height="1000">
-        <div class="tile-ov"><h3>JourneyMapper</h3><p>Trip planning app</p></div>
+      <li class="tl" style="--i:11" data-sets="all product" data-o-all="15" data-o-product="7"><a class="tile" href="portfolio/buyselltrade/">
+        <span class="tile-img"><img src="img/tiles/buyselltrade.webp" alt="" loading="lazy" width="960" height="600"></span>
+        <div class="tile-cap"><h3>BuySellTrade</h3><p>Collectibles marketplace</p></div>
       </a></li>
     </ul>
   </div>
