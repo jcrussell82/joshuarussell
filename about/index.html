@@ -402,6 +402,12 @@ header.site .wrap,.sc,.seg{box-shadow:none!important}
 nav a[aria-current="page"]:not(.cta){color:var(--blue);background:rgba(72,111,238,.1)}
 .m-menu a[aria-current="page"]{color:var(--blue)}
 nav a[aria-current="page"]:not(.cta){background:#fff}
+
+/* phone menu: Impact (left) and Playground (right) as two tiles under the main links */
+.m-sides-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding-top:14px;border-top:1px solid #E6EBF6}
+.m-menu .m-sides-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:14px 10px;background:var(--mist);border-radius:16px;font:600 15px var(--head);color:var(--navy)}
+.m-menu .m-sides-menu a:hover,.m-menu .m-sides-menu a:focus-visible{background:#E7EDFF;color:var(--blue)}
+.m-sides-menu img{width:30px;height:30px;display:block}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -435,6 +441,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   </div>
   <div class="m-menu" id="m-menu" hidden>
     <a href="../#work">Work</a><a href="../about/" aria-current="page">About</a><a href="../contact/">Contact</a>
+    <div class="m-sides-menu"><a href="../impact/"><img src="../img/icons/impact.svg" alt="" width="30" height="30">Impact</a><a href="../playground/"><img src="../img/icons/playground.svg" alt="" width="30" height="30">Playground</a></div>
   </div>
   <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
     function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}

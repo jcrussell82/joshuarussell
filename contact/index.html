@@ -77,6 +77,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   </div>
   <div class="m-menu" id="m-menu" hidden>
     <a href="../#work">Work</a><a href="../about/">About</a><a href="../contact/" aria-current="page">Contact</a>
+    <div class="m-sides-menu"><a href="../impact/"><img src="../img/icons/impact.svg" alt="" width="30" height="30">Impact</a><a href="../playground/"><img src="../img/icons/playground.svg" alt="" width="30" height="30">Playground</a></div>
   </div>
   <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
     function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}

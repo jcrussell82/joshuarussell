@@ -439,6 +439,12 @@ a.f-tile[data-icon]:hover:after,a.f-tile[data-icon]:focus-visible:after{opacity:
 .m-sides{display:none}
 @media (max-width:860px){.m-sides{display:flex;justify-content:center;gap:10px;margin-top:18px}
   .m-sides a{font:600 14px var(--head);color:var(--blue);text-decoration:none;background:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 10px 24px -16px rgba(72,111,238,.5)}}
+
+/* phone menu: Impact (left) and Playground (right) as two tiles under the main links */
+.m-sides-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding-top:14px;border-top:1px solid #E6EBF6}
+.m-menu .m-sides-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:14px 10px;background:var(--mist);border-radius:16px;font:600 15px var(--head);color:var(--navy)}
+.m-menu .m-sides-menu a:hover,.m-menu .m-sides-menu a:focus-visible{background:#E7EDFF;color:var(--blue)}
+.m-sides-menu img{width:30px;height:30px;display:block}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDF6C87JWF"></script>
@@ -474,6 +480,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
   </div>
   <div class="m-menu" id="m-menu" hidden>
     <a href="#work">Work</a><a href="about/">About</a><a href="contact/">Contact</a>
+    <div class="m-sides-menu"><a href="impact/"><img src="img/icons/impact.svg" alt="" width="30" height="30">Impact</a><a href="playground/"><img src="img/icons/playground.svg" alt="" width="30" height="30">Playground</a></div>
   </div>
   <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('m-menu');if(!b||!m)return;
     function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.classList.toggle('open',o);}
@@ -525,7 +532,6 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='cform
       <div><b><span class="count" data-to="300">300</span>+</b><span>Organizations served</span></div>
       <div><b><span class="count" data-to="12">12</span>+</b><span>Years leading design</span></div>
     </div>
-    <nav class="m-sides" aria-label="More"><a href="impact/">&larr; Impact</a><a href="playground/">Playground &rarr;</a></nav>
   </div>
 </section>
 
